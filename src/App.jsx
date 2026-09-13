@@ -5,6 +5,7 @@ import Process from "./components/Process";
 import Projects from "./components/Projects";
 import CTA from "./components/CTA";
 import Contact from "./components/Contact";
+import Founder from "./components/Founder";
 import Footer from "./components/Footer";
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Process />
         <Projects />
         <CTA />
+        <Founder />
         <Contact />
       </main>
 

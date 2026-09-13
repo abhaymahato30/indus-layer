@@ -7,30 +7,40 @@ function Navbar() {
     { name: "Services", href: "#services" },
     { name: "Process", href: "#process" },
     { name: "Projects", href: "#projects" },
-    { name: "About", href: "#about" },
     { name: "Contact", href: "#contact" },
   ];
 
-  return (
-    <header className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-[#05070b]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
+  const closeMenu = () => {
+    setIsOpen(false);
+  };
 
+  return (
+    <header className="fixed left-0 top-0 z-50 w-full border-b border-black/10 bg-white">
+      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-8">
         {/* Logo */}
         <a
           href="#home"
-          className="text-xl font-extrabold tracking-[0.2em] text-white"
+          onClick={closeMenu}
+          className="flex items-center outline-none transition-opacity hover:opacity-70 focus-visible:ring-2 focus-visible:ring-black"
+          aria-label="INDUSLAYER home"
         >
-          INDUS
-          <span className="text-[#55aaff]">LAYER</span>
+          <img
+            src="/images/logo.png"
+            alt="INDUSLAYER"
+            className="h-20 w-auto max-w-none object-contain sm:h-24"
+          />
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav
+          className="hidden items-center gap-8 md:flex"
+          aria-label="Main navigation"
+        >
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-gray-400 transition hover:text-white"
+              className="rounded-md text-sm font-semibold text-black outline-none transition-colors hover:text-gray-500 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-4 focus-visible:ring-offset-white"
             >
               {link.name}
             </a>
@@ -40,50 +50,65 @@ function Navbar() {
         {/* Desktop CTA */}
         <a
           href="#contact"
-          className="hidden rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-[#05070b] transition hover:bg-[#55aaff] md:block"
+          className="hidden rounded-lg bg-black px-5 py-2.5 text-sm font-bold text-white outline-none transition hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white md:block"
         >
           Get a Quote
         </a>
 
         {/* Mobile Menu Button */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white md:hidden"
-          aria-label="Toggle menu"
+          type="button"
+          onClick={() => setIsOpen((current) => !current)}
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-black/20 text-black outline-none transition hover:border-black/40 hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black md:hidden"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
         >
           {isOpen ? (
-            <span className="text-2xl">×</span>
+            <span className="text-2xl leading-none" aria-hidden="true">
+              ×
+            </span>
           ) : (
-            <span className="text-xl">☰</span>
+            <span className="text-xl leading-none" aria-hidden="true">
+              ☰
+            </span>
           )}
         </button>
       </div>
 
       {/* Mobile Navigation */}
-      {isOpen && (
-        <div className="border-t border-white/10 bg-[#05070b] px-6 py-6 md:hidden">
-          <nav className="flex flex-col gap-5">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="text-sm font-medium text-gray-300 transition hover:text-white"
-              >
-                {link.name}
-              </a>
-            ))}
-
+      <div
+        id="mobile-navigation"
+        className={`border-t border-black/10 bg-white px-6 transition-all duration-300 md:hidden ${
+          isOpen
+            ? "max-h-[500px] py-6 opacity-100"
+            : "pointer-events-none max-h-0 overflow-hidden py-0 opacity-0"
+        }`}
+      >
+        <nav
+          className="flex flex-col gap-5"
+          aria-label="Mobile navigation"
+        >
+          {navLinks.map((link) => (
             <a
-              href="#contact"
-              onClick={() => setIsOpen(false)}
-              className="mt-2 rounded-lg bg-white px-5 py-3 text-center text-sm font-bold text-[#05070b]"
+              key={link.name}
+              href={link.href}
+              onClick={closeMenu}
+              className="rounded-md text-sm font-semibold text-black outline-none transition-colors hover:text-gray-500 focus-visible:ring-2 focus-visible:ring-black"
             >
-              Get a Quote
+              {link.name}
             </a>
-          </nav>
-        </div>
-      )}
+          ))}
+
+          <a
+            href="#contact"
+            onClick={closeMenu}
+            className="mt-2 rounded-lg bg-black px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+          >
+            Get a Quote
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }
