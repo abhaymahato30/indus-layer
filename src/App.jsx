@@ -1,30 +1,27 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Services from "./components/Services";
-import Process from "./components/Process";
-import Projects from "./components/Projects";
-import CTA from "./components/CTA";
-import Contact from "./components/Contact";
-import Founder from "./components/Founder";
-import Footer from "./components/Footer";
+import { Routes, Route } from "react-router-dom";
+import MainLayout from "./layouts/MainLayout";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+import Cart from "./pages/Cart";
+import Login from "./pages/Login";
+import ScrollToTop from "./components/ScrollToTop";
+import ProductDetails from "./pages/ProductDetails";
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#05070b] text-white">
-      <Navbar />
+    <>
+      <ScrollToTop />
 
-      <main>
-        <Hero />
-        <Services />
-        <Process />
-        <Projects />
-        <CTA />
-        <Founder />
-        <Contact />
-      </main>
-
-      <Footer />
-    </div>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route index element={<Home />} />
+          <Route path="products" element={<Products />} />
+          <Route path="products/:slug" element={<ProductDetails />} />
+          <Route path="cart" element={<Cart />} />
+          <Route path="login" element={<Login />} />
+        </Route>
+      </Routes>
+    </>
   );
 }
 
