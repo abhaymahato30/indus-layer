@@ -1,11 +1,20 @@
-
+import { useState } from "react";
 import {
   Package,
   CheckCircle,
   AlertCircle,
+  Trash2,
 } from "lucide-react";
 
-function CartItem({ item, currency = "INR" }) {
+import QuantitySelector from "./QuantitySelector";
+
+function CartItem({
+  item,
+  currency = "INR",
+  disabled = false,
+  onUpdate,
+  onRemove,
+}) {
   const {
     product,
     variant,
@@ -15,6 +24,8 @@ function CartItem({ item, currency = "INR" }) {
     isAvailable,
     unavailableReason,
   } = item;
+
+  const [draftQuantity, setDraftQuantity] = useState(quantity);
 
   const productName =
     product?.name || "Unavailable product";
@@ -44,12 +55,9 @@ function CartItem({ item, currency = "INR" }) {
     <article className="p-5 sm:p-6">
       <div className="flex flex-col gap-5 sm:flex-row">
 
-        {/* Product Image Placeholder */}
+        {/* Product Image */}
         <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-gray-50">
-          <Package
-            size={36}
-            className="text-gray-400"
-          />
+          <Package size={36} className="text-gray-400" />
         </div>
 
         {/* Product Details */}
@@ -65,7 +73,6 @@ function CartItem({ item, currency = "INR" }) {
             </p>
           )}
 
-          {/* Variant Specifications */}
           {specifications.length > 0 && (
             <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
               {specifications.map((specification) => (
@@ -96,10 +103,7 @@ function CartItem({ item, currency = "INR" }) {
               role="alert"
               className="mt-4 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-xs font-medium text-red-700"
             >
-              <AlertCircle
-                size={16}
-                className="shrink-0"
-              />
+              <AlertCircle size={16} className="shrink-0" />
 
               <span>
                 {unavailableReason ||
@@ -108,30 +112,63 @@ function CartItem({ item, currency = "INR" }) {
             </div>
           )}
 
-          {/* Unit Price and Quantity */}
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+          {/* Unit Price */}
+          <div className="mt-5">
+            <p className="text-xs text-gray-500">
+              Unit Price
+            </p>
 
-            <div>
-              <p className="text-xs text-gray-500">
-                Unit Price
-              </p>
-
-              <p className="mt-1 text-sm font-semibold">
-                {formatPrice(unitPrice)}
-              </p>
-            </div>
-
-            <div>
-              <p className="text-xs text-gray-500">
-                Quantity
-              </p>
-
-              <p className="mt-1 text-sm font-semibold">
-                {quantity}
-              </p>
-            </div>
-
+            <p className="mt-1 text-sm font-semibold">
+              {formatPrice(unitPrice)}
+            </p>
           </div>
+
+          {/* Quantity */}
+          <div className="mt-5">
+            <QuantitySelector
+              quantity={draftQuantity}
+              onChange={setDraftQuantity}
+              min={1}
+              max={100}
+              disabled={disabled}
+            />
+
+            {draftQuantity !== quantity && (
+              <div className="mt-3 flex items-center gap-4">
+                <button
+                  type="button"
+                  disabled={disabled}
+                  onClick={() =>
+                    onUpdate(item.documentId, draftQuantity)
+                  }
+                  className="rounded-lg bg-black px-4 py-2 text-xs font-semibold text-white transition hover:bg-gray-800 disabled:opacity-50"
+                >
+                  Update Quantity
+                </button>
+
+                <button
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => setDraftQuantity(quantity)}
+                  className="text-xs text-gray-500 hover:text-black disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Remove Item */}
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={() => onRemove(item.documentId)}
+            className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-gray-500 transition hover:text-red-600 disabled:opacity-50"
+          >
+            <Trash2 size={15} />
+            Remove Item
+          </button>
+
         </div>
 
         {/* Line Total */}

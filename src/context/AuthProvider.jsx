@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
+
 import {
   login as loginRequest,
   getCurrentCustomer,
+  updateCurrentCustomer,
 } from "../services/authService";
 
 const TOKEN_KEY = "induslayer_customer_token";
@@ -73,6 +75,24 @@ export default function AuthProvider({ children }) {
     return profile;
   }
 
+  // Update customer profile
+  async function updateProfile(profile) {
+    if (!token || !customer) {
+      throw new Error("Authentication required.");
+    }
+
+    const updatedCustomer = await updateCurrentCustomer(
+      token,
+      profile
+    );
+
+    if (sessionStorage.getItem(TOKEN_KEY) === token) {
+      setCustomer(updatedCustomer);
+    }
+
+    return updatedCustomer;
+  }
+
   function logout() {
     sessionStorage.removeItem(TOKEN_KEY);
 
@@ -92,6 +112,7 @@ export default function AuthProvider({ children }) {
         isAuthenticated: Boolean(token && customer),
         login,
         logout,
+        updateProfile,
       }}
     >
       {children}

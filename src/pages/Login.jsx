@@ -5,6 +5,7 @@ import {
   useNavigate,
   useLocation,
 } from "react-router-dom";
+
 import {
   Eye,
   EyeOff,
@@ -12,6 +13,7 @@ import {
   ArrowLeft,
   AlertCircle,
 } from "lucide-react";
+
 import { useAuth } from "../context/AuthContext";
 
 function Login() {
@@ -28,10 +30,19 @@ function Login() {
   // Determine safe return destination
   const requestedReturnTo = location.state?.returnTo;
 
+  const allowedReturnPaths = [
+    "/products",
+    "/profile",
+    "/cart",
+  ];
+
   const returnTo =
     typeof requestedReturnTo === "string" &&
-    requestedReturnTo.startsWith("/products/") &&
-    !requestedReturnTo.includes("\\")
+    !requestedReturnTo.includes("\\") &&
+    (
+      allowedReturnPaths.includes(requestedReturnTo) ||
+      requestedReturnTo.startsWith("/products/")
+    )
       ? requestedReturnTo
       : "/products";
 
@@ -42,7 +53,6 @@ function Login() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  // Handle customer login
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -64,7 +74,6 @@ function Login() {
     }
   }
 
-  // Restore existing session
   if (loading) {
     return (
       <section className="flex min-h-screen items-center justify-center bg-white text-black">
@@ -76,7 +85,6 @@ function Login() {
     );
   }
 
-  // Redirect authenticated customers
   if (isAuthenticated) {
     return <Navigate to={returnTo} replace />;
   }
@@ -100,11 +108,10 @@ function Login() {
           </p>
         </div>
 
-        {/* Login Requirement Message */}
+        {/* Login Requirement */}
         {returnTo !== "/products" && (
           <div className="mb-6 rounded-lg border border-black/10 bg-gray-50 p-4 text-sm text-gray-600">
-            Please sign in to continue adding products
-            to your cart.
+            Please sign in to continue.
           </div>
         )}
 
@@ -113,7 +120,7 @@ function Login() {
           onSubmit={handleSubmit}
           className="space-y-6"
         >
-          {/* Error Message */}
+
           {(error || sessionError) && (
             <div
               role="alert"
@@ -197,7 +204,7 @@ function Login() {
             </div>
           </div>
 
-          {/* Submit Button */}
+          {/* Submit */}
           <button
             type="submit"
             disabled={submitting}
@@ -216,19 +223,30 @@ function Login() {
               "Sign In"
             )}
           </button>
+
         </form>
 
+        {/* Registration Link */}
+        <div className="mt-8 border-t border-black/10 pt-6 text-center">
+          <p className="text-sm text-gray-500">
+            New to INDUSLAYER?{" "}
+            <Link
+              to="/register"
+              className="font-semibold text-black hover:underline"
+            >
+              Create an account
+            </Link>
+          </p>
+        </div>
+
         {/* Back Navigation */}
-        <div className="mt-8 text-center">
+        <div className="mt-6 text-center">
           <Link
-            to={returnTo}
+            to="/products"
             className="inline-flex items-center gap-2 text-sm text-gray-500 transition hover:text-black"
           >
             <ArrowLeft size={16} />
-
-            {returnTo === "/products"
-              ? "Back to products"
-              : "Back to product"}
+            Back to products
           </Link>
         </div>
 

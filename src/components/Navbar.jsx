@@ -1,12 +1,13 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+
 import {
   Search,
   UserRound,
   ShoppingCart,
   LogOut,
 } from "lucide-react";
+
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 
@@ -23,7 +24,6 @@ function Navbar() {
     logout,
   } = useAuth();
 
-  // Shared cart state
   const { itemCount } = useCart();
 
   const navLinks = [
@@ -118,6 +118,7 @@ function Navbar() {
               >
                 <UserRound size={21} />
               </button>
+
             ) : isAuthenticated ? (
               <>
                 <button
@@ -152,6 +153,8 @@ function Navbar() {
                     }}
                     className="absolute right-0 top-full z-50 mt-3 w-56 rounded-xl border border-black/10 bg-white p-4 text-black shadow-lg"
                   >
+
+                    {/* Customer Information */}
                     <div className="border-b border-black/10 pb-3">
                       <p className="break-words text-sm font-semibold">
                         {customer?.fullName || "Customer"}
@@ -162,15 +165,26 @@ function Navbar() {
                       </p>
                     </div>
 
-                    {/* Logout Button */}
+                    {/* My Profile */}
+                    <Link
+                      to="/profile"
+                      onClick={closeMenu}
+                      className="mt-2 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition hover:bg-black/5"
+                    >
+                      <UserRound size={17} />
+                      My Profile
+                    </Link>
+
+                    {/* Logout */}
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="mt-2 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition hover:bg-black/5"
+                      className="mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition hover:bg-black/5"
                     >
                       <LogOut size={17} />
                       Logout
                     </button>
+
                   </div>
                 )}
               </>
@@ -195,7 +209,6 @@ function Navbar() {
           >
             <ShoppingCart size={21} />
 
-            {/* Cart Quantity Badge */}
             {itemCount > 0 && (
               <span
                 aria-hidden="true"
@@ -215,7 +228,7 @@ function Navbar() {
             Get a Quote
           </a>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu */}
           <button
             type="button"
             onClick={() => {
@@ -276,7 +289,7 @@ function Navbar() {
           <a
             href="/#contact"
             onClick={closeMenu}
-            className="mt-2 rounded-lg bg-black px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-black"
+            className="mt-2 rounded-lg bg-black px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-gray-800"
           >
             Get a Quote
           </a>
