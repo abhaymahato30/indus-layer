@@ -34,14 +34,24 @@ function Login() {
     "/products",
     "/profile",
     "/cart",
+    "/addresses",
+    "/checkout",
+    "/orders",
+  ];
+
+  const allowedDynamicPaths = [
+    /^\/products\/[a-zA-Z0-9_-]+$/,
+    /^\/orders\/[a-zA-Z0-9_-]+$/,
+    /^\/order-confirmation\/[a-zA-Z0-9_-]+$/,
   ];
 
   const returnTo =
     typeof requestedReturnTo === "string" &&
-    !requestedReturnTo.includes("\\") &&
     (
       allowedReturnPaths.includes(requestedReturnTo) ||
-      requestedReturnTo.startsWith("/products/")
+      allowedDynamicPaths.some((pattern) =>
+        pattern.test(requestedReturnTo)
+      )
     )
       ? requestedReturnTo
       : "/products";

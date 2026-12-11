@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
   ArrowLeft,
+  ArrowRight,
   ShoppingCart,
   LoaderCircle,
   AlertCircle,
@@ -22,6 +23,8 @@ import {
 import CartItem from "../components/CartItem";
 
 function Cart() {
+  const navigate = useNavigate();
+
   const {
     token,
     isAuthenticated,
@@ -46,6 +49,19 @@ function Cart() {
 
   const hasUnavailableItems =
     cart?.items?.some((item) => !item.isAvailable) ?? false;
+
+  // Enable test checkout only in development.
+  const checkoutEnabled = import.meta.env.DEV;
+
+  const canCheckout =
+    checkoutEnabled &&
+    isAuthenticated &&
+    !authLoading &&
+    !cartLoading &&
+    !error &&
+    !isEmpty &&
+    !mutating &&
+    !hasUnavailableItems;
 
   function formatPrice(price) {
     if (typeof price !== "number" || !Number.isFinite(price)) {
@@ -112,6 +128,14 @@ function Cart() {
     await performCartAction(() => clearCart(token));
   }
 
+  function handleCheckout() {
+    if (!canCheckout || mutationLock.current) {
+      return;
+    }
+
+    navigate("/checkout");
+  }
+
   return (
     <section className="min-h-screen bg-white px-6 pb-24 pt-36 text-black lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -127,6 +151,7 @@ function Cart() {
 
         {/* Page Heading */}
         <div className="mb-10 border-b border-black/10 pb-8">
+
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
             INDUSLAYER Store
           </p>
@@ -137,9 +162,11 @@ function Cart() {
 
           {isAuthenticated && !cartLoading && !error && (
             <p className="mt-4 text-sm text-gray-600">
-              {itemCount} {itemCount === 1 ? "unit" : "units"} in your cart
+              {itemCount}{" "}
+              {itemCount === 1 ? "unit" : "units"} in your cart
             </p>
           )}
+
         </div>
 
         {/* Action Error */}
@@ -155,6 +182,7 @@ function Cart() {
 
         {/* Loading State */}
         {(authLoading || (isAuthenticated && cartLoading)) ? (
+
           <div
             role="status"
             className="flex flex-col items-center justify-center py-24 text-gray-500"
@@ -171,6 +199,7 @@ function Cart() {
 
           /* Guest Customer */
           <div className="rounded-2xl border border-black/10 bg-gray-50 px-6 py-20 text-center">
+
             <UserRound
               size={48}
               className="mx-auto mb-6 text-gray-400"
@@ -186,7 +215,10 @@ function Cart() {
             </p>
 
             {sessionError && (
-              <p role="alert" className="mt-4 text-sm text-red-600">
+              <p
+                role="alert"
+                className="mt-4 text-sm text-red-600"
+              >
                 {sessionError}
               </p>
             )}
@@ -197,6 +229,7 @@ function Cart() {
             >
               Sign In
             </Link>
+
           </div>
 
         ) : error ? (
@@ -206,6 +239,7 @@ function Cart() {
             role="alert"
             className="rounded-2xl border border-black/10 bg-gray-50 px-6 py-16 text-center"
           >
+
             <AlertCircle
               size={40}
               className="mx-auto mb-5 text-gray-500"
@@ -226,12 +260,14 @@ function Cart() {
             >
               Try Again
             </button>
+
           </div>
 
         ) : isEmpty ? (
 
           /* Empty Cart */
           <div className="rounded-2xl border border-black/10 bg-gray-50 px-6 py-20 text-center">
+
             <ShoppingCart
               size={56}
               className="mx-auto mb-6 text-gray-400"
@@ -252,6 +288,7 @@ function Cart() {
             >
               Explore Products
             </Link>
+
           </div>
 
         ) : (
@@ -267,12 +304,17 @@ function Cart() {
                   role="alert"
                   className="mb-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
                 >
-                  <AlertCircle size={18} className="shrink-0" />
+
+                  <AlertCircle
+                    size={18}
+                    className="shrink-0"
+                  />
 
                   <p>
                     Some items are unavailable. Adjust their
                     quantities or remove them before checkout.
                   </p>
+
                 </div>
               )}
 
@@ -282,6 +324,7 @@ function Cart() {
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 px-6 py-5">
 
                   <div>
+
                     <h2 className="text-xl font-bold">
                       Cart Items
                     </h2>
@@ -290,6 +333,7 @@ function Cart() {
                       {cart.items.length}{" "}
                       {cart.items.length === 1 ? "item" : "items"}
                     </p>
+
                   </div>
 
                   <button
@@ -309,13 +353,20 @@ function Cart() {
                     role="status"
                     className="flex items-center gap-2 border-b border-black/10 bg-gray-50 px-6 py-3 text-xs text-gray-600"
                   >
-                    <LoaderCircle size={16} className="animate-spin" />
+
+                    <LoaderCircle
+                      size={16}
+                      className="animate-spin"
+                    />
+
                     Updating your cart...
+
                   </div>
                 )}
 
                 {/* Cart Items */}
                 <div className="divide-y divide-black/10">
+
                   {cart.items.map((item) => (
                     <CartItem
                       key={`${item.documentId}-${item.quantity}`}
@@ -326,9 +377,11 @@ function Cart() {
                       onRemove={handleRemove}
                     />
                   ))}
+
                 </div>
 
               </div>
+
             </div>
 
             {/* Order Summary */}
@@ -341,6 +394,7 @@ function Cart() {
               <div className="mt-6 space-y-4">
 
                 <div className="flex items-center justify-between text-sm">
+
                   <span className="text-gray-600">
                     Total Items
                   </span>
@@ -348,9 +402,11 @@ function Cart() {
                   <span className="font-semibold">
                     {cart.items.length}
                   </span>
+
                 </div>
 
                 <div className="flex items-center justify-between text-sm">
+
                   <span className="text-gray-600">
                     Total Units
                   </span>
@@ -358,9 +414,11 @@ function Cart() {
                   <span className="font-semibold">
                     {itemCount}
                   </span>
+
                 </div>
 
                 <div className="flex items-center justify-between text-sm">
+
                   <span className="text-gray-600">
                     Subtotal
                   </span>
@@ -368,9 +426,11 @@ function Cart() {
                   <span className="font-semibold">
                     {formatPrice(cart.subtotal)}
                   </span>
+
                 </div>
 
                 <div className="flex items-center justify-between text-sm">
+
                   <span className="text-gray-600">
                     Shipping
                   </span>
@@ -378,9 +438,11 @@ function Cart() {
                   <span className="text-xs text-gray-500">
                     At checkout
                   </span>
+
                 </div>
 
                 <div className="flex items-center justify-between text-sm">
+
                   <span className="text-gray-600">
                     Taxes
                   </span>
@@ -388,6 +450,7 @@ function Cart() {
                   <span className="text-xs text-gray-500">
                     At checkout
                   </span>
+
                 </div>
 
               </div>
@@ -395,6 +458,7 @@ function Cart() {
               <div className="my-6 border-t border-black/10" />
 
               <div className="mb-6 flex items-center justify-between gap-3">
+
                 <span className="font-bold">
                   Estimated Total
                 </span>
@@ -402,6 +466,7 @@ function Cart() {
                 <span className="text-xl font-bold">
                   {formatPrice(cart.subtotal)}
                 </span>
+
               </div>
 
               {hasUnavailableItems && (
@@ -410,22 +475,31 @@ function Cart() {
                 </p>
               )}
 
+              {/* Checkout Button */}
               <button
                 type="button"
-                disabled
-                className="w-full cursor-not-allowed rounded-lg bg-gray-200 px-6 py-4 text-sm font-semibold text-gray-500"
+                onClick={handleCheckout}
+                disabled={!canCheckout}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-black px-6 py-4 text-sm font-semibold text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
               >
                 Proceed to Checkout
+                <ArrowRight size={18} />
               </button>
 
               <p className="mt-4 text-center text-xs text-gray-500">
-                {hasUnavailableItems
+                {!checkoutEnabled
+                  ? "Checkout integration coming soon."
+                  : hasUnavailableItems
                   ? "Resolve unavailable items before checkout."
-                  : "Checkout integration coming soon."}
+                  : mutating
+                  ? "Please wait while your cart is updated."
+                  : "Review your order and select a delivery address."}
               </p>
 
             </aside>
+
           </div>
+
         )}
 
       </div>

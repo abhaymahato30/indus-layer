@@ -6,6 +6,8 @@ import {
   UserRound,
   ShoppingCart,
   LogOut,
+  MapPin,
+  Package,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -175,6 +177,26 @@ function Navbar() {
                       My Profile
                     </Link>
 
+                    {/* My Addresses */}
+                    <Link
+                      to="/addresses"
+                      onClick={closeMenu}
+                      className="mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition hover:bg-black/5"
+                    >
+                      <MapPin size={17} />
+                      My Addresses
+                    </Link>
+
+                    {/* My Orders */}
+                    <Link
+                      to="/orders"
+                      onClick={closeMenu}
+                      className="mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition hover:bg-black/5"
+                    >
+                      <Package size={17} />
+                      My Orders
+                    </Link>
+
                     {/* Logout */}
                     <button
                       type="button"
@@ -289,7 +311,7 @@ function Navbar() {
           <a
             href="/#contact"
             onClick={closeMenu}
-            className="mt-2 rounded-lg bg-black px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-gray-800"
+            className="mt-2 rounded-lg bg-black px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-gray-800"
           >
             Get a Quote
           </a>

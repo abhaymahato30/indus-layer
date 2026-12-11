@@ -219,6 +219,23 @@ function Profile() {
                 </div>
               )}
 
+              {/* Manage Addresses */}
+              <Link
+                to="/addresses"
+                className="block rounded-lg border border-black/15 px-4 py-3 text-center text-sm font-semibold transition hover:bg-gray-100"
+              >
+                Manage Addresses
+              </Link>
+
+              {/* My Orders */}
+              <Link
+                to="/orders"
+                className="block rounded-lg border border-black/15 px-4 py-3 text-center text-sm font-semibold transition hover:bg-gray-100"
+              >
+                View My Orders
+              </Link>
+
+              {/* Shopping Cart */}
               <Link
                 to="/cart"
                 className="block rounded-lg border border-black/15 px-4 py-3 text-center text-sm font-semibold transition hover:bg-gray-100"
